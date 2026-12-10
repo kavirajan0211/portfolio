@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portfolio
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: portfolio
+  template:
+    metadata:
+      labels:
+        app: portfolio
+    spec:
+      containers:
+        - name: portfolio
+          image: ghcr.io/kavirajan0211/portfolio:fef005205cb2d2c61af2fda72a55e75b8954eeb4
+          ports:
+            - containerPort: 80   # use the port your app listens on
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portfolio
+spec:
+  type: NodePort
+  selector:
+    app: portfolio
+  ports:
+    - port: 80
+      targetPort: 80              # same as containerPort
+      nodePort: 30080
